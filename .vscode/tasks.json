@@ -1,0 +1,35 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "BuildUserInput",
+            "type": "shell",
+            "command": "clang",
+            "args": [
+                "-g", 
+                "-O0",
+                "-fPIC",
+                "-shared", 
+                "${workspaceFolder}/7_modular_code/UserInput.c", 
+                "-o",
+                "${workspaceFolder}/7_modular_code/UserInput.so"]
+        },
+        {
+            "label": "build",
+            "type": "shell",
+            //"dependsOn": "BuildUserInput",
+            "command": "clang",
+            "args": [
+                "-g", 
+                "-O0",
+                "-I${workspaceFolder}/7_modular_code", //Folder to look for headers
+                "-L${workspaceFolder}/7_modular_code", //Folder to look for libs
+            //    "-l:UserInput.so",
+                "-Wl,-rpath,${workspaceFolder}/7_modular_code",
+                "-o", 
+                "${workspaceFolder}/${fileBasenameNoExtension}", 
+                "${workspaceFolder}/${fileBasename}"],
+            "group": { "kind": "build", "isDefault": true }
+        }
+    ]
+}
