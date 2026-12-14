@@ -13,7 +13,7 @@ int main()
         return list_stat;
     }
 
-    for(uint32 index = 0; index < 40; ++index)
+    for(uint32 index = 0; index < 40; ++index) 
     {
         list_status error_code = 0;
         error_code = list_uint32_append(&list, index+1);
